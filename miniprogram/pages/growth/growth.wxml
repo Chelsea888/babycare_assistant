@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="card intro">
+    <text class="intro-title">生长追踪</text>
+    <text class="intro-sub">约 {{monthsOld}} 月龄 · 参考 WHO 男孩 50th 百分位</text>
+    <text class="intro-sub">语音：「宝宝身高65厘米，体重6.5公斤」</text>
+  </view>
+  <view class="chart-card card">
+    <text class="chart-title">体重趋势 (kg)</text>
+    <canvas type="2d" id="weightChart" class="chart-canvas"></canvas>
+    <view class="legend">
+      <view class="legend-item"><view class="dot user"></view>宝宝实测</view>
+      <view class="legend-item"><view class="dot who"></view>WHO P50</view>
+    </view>
+  </view>
+  <view class="card form-card">
+    <text class="form-title">手动记录</text>
+    <view class="form-row"><text>身高 cm</text><input type="digit" value="{{heightCm}}" data-f="heightCm" bindinput="onField" placeholder="65" /></view>
+    <view class="form-row"><text>体重 kg</text><input type="digit" value="{{weightKg}}" data-f="weightKg" bindinput="onField" placeholder="6.5" /></view>
+    <view class="form-row"><text>头围 cm</text><input type="digit" value="{{headCm}}" data-f="headCm" bindinput="onField" placeholder="可选" /></view>
+    <button class="save-growth btn-primary" bindtap="onSaveGrowth">保存记录</button>
+  </view>
+  <view class="card" wx:for="{{records}}" wx:key="date">
+    <view class="rec-row">
+      <text class="rec-date">{{item.date}}</text>
+      <text class="rec-eval {{item.evalOk ? 'status-ok' : 'status-warn'}}">{{item.evalText}}</text>
+    </view>
+    <view class="rec-metrics">
+      <text wx:if="{{item.heightCm}}">身高 {{item.heightCm}} cm</text>
+      <text wx:if="{{item.weightKg}}">体重 {{item.weightKg}} kg</text>
+      <text wx:if="{{item.headCm}}">头围 {{item.headCm}} cm</text>
+    </view>
+  </view>
+  <view wx:if="{{!records.length}}" class="card empty">暂无记录，请用语音或上方表单添加</view>
+</view>

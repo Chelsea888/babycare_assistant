@@ -1,0 +1,10 @@
+<view class="record-card">
+  <view class="icon-wrap" style="background: {{bg}}">
+    <text class="icon">{{icon}}</text>
+  </view>
+  <view class="body">
+    <text class="title">{{title}}</text>
+    <text class="summary">{{summary}}</text>
+    <text class="time">{{time}}</text>
+  </view>
+</view>

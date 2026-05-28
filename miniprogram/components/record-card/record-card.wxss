@@ -1,0 +1,8 @@
+.record-card { display: flex; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid #f0f0f0; }
+.record-card:last-child { border-bottom: none; }
+.icon-wrap { width: 88rpx; height: 88rpx; border-radius: 22rpx; display: flex; align-items: center; justify-content: center; margin-right: 24rpx; flex-shrink: 0; }
+.icon { font-size: 44rpx; }
+.body { flex: 1; min-width: 0; }
+.title { font-size: 36rpx; font-weight: 600; color: #222; display: block; }
+.summary { font-size: 32rpx; color: #444; display: block; margin-top: 8rpx; }
+.time { font-size: 28rpx; color: #888; display: block; margin-top: 8rpx; }

@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/report/report",
+    "pages/growth/growth",
+    "pages/test/test"
+  ],
+  "window": {
+    "navigationBarTitleText": "婴儿护理助手",
+    "navigationBarBackgroundColor": "#FFB8CC",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF5F8"
+  },
+  "tabBar": {
+    "color": "#9E9E9E",
+    "selectedColor": "#FF6B9D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "语音记录",
+        "iconPath": "assets/icons/mic.png",
+        "selectedIconPath": "assets/icons/mic-active.png"
+      },
+      {
+        "pagePath": "pages/report/report",
+        "text": "今日报告",
+        "iconPath": "assets/icons/report.png",
+        "selectedIconPath": "assets/icons/report-active.png"
+      },
+      {
+        "pagePath": "pages/growth/growth",
+        "text": "生长曲线",
+        "iconPath": "assets/icons/growth.png",
+        "selectedIconPath": "assets/icons/growth-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "用于语音记录宝宝护理信息"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

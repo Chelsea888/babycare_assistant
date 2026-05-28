@@ -1,0 +1,75 @@
+<view class="page {{showConfirm ? 'page-locked' : ''}}">
+  <view class="hero card">
+    <view class="hero-top">
+      <view>
+        <text class="baby-name">{{babyName}}</text>
+        <text class="baby-meta">出生 {{babyBirthDate}} · 约 {{monthsOld}} 月龄</text>
+      </view>
+      <view class="pill" wx:if="{{needFollowup}}">等待回复</view>
+    </view>
+    <view class="stats-row">
+      <view class="stat-box">
+        <text class="stat-num">{{todayMl}}</text>
+        <text class="stat-lbl">今日奶量 ml</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-num">{{todaySleepH}}</text>
+        <text class="stat-lbl">今日睡眠 h</text>
+      </view>
+      <view class="stat-box highlight">
+        <text class="stat-num">{{nextFeeding}}</text>
+        <text class="stat-lbl">下次吃奶</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="chat card">
+    <scroll-view scroll-y class="chat-scroll" scroll-into-view="{{scrollInto}}">
+      <view wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}" class="bubble {{item.role}}">
+        <text>{{item.text}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="chips-wrap">
+    <text class="chips-title">快捷记录（点一下即可）</text>
+    <scroll-view scroll-x class="chips-scroll">
+      <text class="chip" data-t="宝宝吃了150毫升奶" bindtap="onChip">🍼 记录吃奶</text>
+      <text class="chip" data-t="3.5小时" bindtap="onChip" wx:if="{{needFollowup}}">⏱ 3.5小时</text>
+      <text class="chip" data-t="宝宝拉便便了" bindtap="onChip">💩 便便</text>
+      <text class="chip" data-t="宝宝开始睡觉了" bindtap="onChip">😴 睡觉</text>
+      <text class="chip" data-t="宝宝醒了" bindtap="onChip">☀️ 醒了</text>
+      <text class="chip" data-t="今天吃了D3" bindtap="onChip">💊 D3</text>
+      <text class="chip" data-t="今日报告" bindtap="onChip">📊 日报</text>
+      <text class="chip chip-test" bindtap="goTest">🧪 功能测试</text>
+    </scroll-view>
+  </view>
+
+  <view class="recent card" wx:if="{{recentList.length}}">
+    <text class="section-title">最近记录</text>
+    <record-card wx:for="{{recentList}}" wx:key="time" type="{{item.type}}" summary="{{item.summary}}" time="{{item.timeDisplay}}" />
+  </view>
+
+  <view class="confirm-mask" wx:if="{{showConfirm}}" catchtouchmove="preventMove">
+    <view class="confirm-sheet">
+      <text class="confirm-title">请核对语音识别结果</text>
+      <text class="confirm-hint">不对可以改，对了点「确认发送」</text>
+      <textarea class="confirm-input" value="{{confirmText}}" bindinput="onConfirmInput" auto-height maxlength="200" focus="{{showConfirm}}" />
+      <view class="confirm-actions">
+        <button class="btn-cancel btn-large" bindtap="onConfirmCancel">取消</button>
+        <button class="btn-primary btn-large confirm-send" bindtap="onConfirmSend">确认发送</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-dock" wx:if="{{!showConfirm}}">
+    <view class="dock-row">
+      <view class="mic-compact {{recording ? 'mic-active' : ''}} {{voiceBusy ? 'mic-disabled' : ''}}" catchtouchstart="onMicStart" catchtouchend="onMicEnd" catchtouchcancel="onMicCancel">
+        <text class="mic-emoji">{{recording ? '🔴' : '🎤'}}</text>
+      </view>
+      <input class="dock-input" placeholder="{{needFollowup ? '请回答…' : '打字输入'}}" value="{{inputText}}" bindinput="onInput" confirm-type="send" bindconfirm="onSend" />
+      <button class="dock-send btn-primary" bindtap="onSend">发送</button>
+    </view>
+    <text class="dock-tip" wx:if="{{asrEnabled}}">按住左侧麦克风说话，松开后核对文字</text>
+  </view>
+</view>

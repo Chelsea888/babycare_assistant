@@ -1,0 +1,9 @@
+{
+  "name": "voice_processor",
+  "version": "1.0.0",
+  "description": "语音意图处理（可选）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "2.6.3"
+  }
+}

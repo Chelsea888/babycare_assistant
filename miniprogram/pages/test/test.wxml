@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="card intro">
+    <text class="title">婴儿护理助手 · 功能测试</text>
+    <text class="sub">按产品设计自动跑 13 项：吃奶、便便、维生素、睡眠、生长、辅食、日报、看板等</text>
+  </view>
+
+  <view class="card">
+    <button class="btn-primary run-btn" bindtap="onRunAll" loading="{{running}}" disabled="{{running}}">
+      {{running ? '测试中…' : '开始全部测试'}}
+    </button>
+    <button class="btn-secondary" bindtap="onRunLocal" disabled="{{running}}">仅测云端连接(ping)</button>
+  </view>
+
+  <view class="card summary" wx:if="{{summary}}">
+    <text class="summary-title {{allOk ? 'ok' : 'fail'}}">{{summary}}</text>
+    <text class="summary-time" wx:if="{{finishedAt}}">完成于 {{finishedAt}}</text>
+  </view>
+
+  <view class="card result" wx:for="{{results}}" wx:key="name">
+    <view class="row">
+      <text class="status">{{item.ok ? '✅' : '❌'}}</text>
+      <text class="name">{{item.name}}</text>
+      <text class="ms">{{item.ms}}ms</text>
+    </view>
+    <text class="detail" wx:if="{{item.detail}}">{{item.detail}}</text>
+    <text class="err" wx:if="{{item.error}}">{{item.error}}</text>
+  </view>
+
+  <view class="card tip">
+    <text>本地单元测试（电脑）：在项目根目录执行 node tests/run-local.js</text>
+  </view>
+</view>

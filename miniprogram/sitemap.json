@@ -1,0 +1,4 @@
+{
+  "desc": "婴儿护理助手",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

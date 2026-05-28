@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="header card">
+    <text class="date-title">📅 {{reportDate}}</text>
+    <text class="age-tip">宝宝约 {{monthsOld}} 月龄</text>
+    <button class="refresh-btn" bindtap="onRefresh">刷新</button>
+  </view>
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <block wx:else>
+    <view class="card metric" wx:for="{{sections}}" wx:key="key">
+      <view class="metric-head">
+        <text class="metric-icon">{{item.icon}}</text>
+        <view class="metric-info">
+          <text class="metric-title">{{item.title}}</text>
+          <text class="metric-val">{{item.displayValue}}</text>
+        </view>
+        <text class="metric-status {{item.ok ? 'status-ok' : 'status-warn'}}">{{item.ok ? '✅' : '⚠️'}} {{item.status}}</text>
+      </view>
+      <view wx:if="{{!item.isVitamin}}">
+        <view class="bar-bg"><view class="bar-fill" style="width: {{item.percent}}%; background: {{item.ok ? '#95de64' : '#ffc069'}}"></view></view>
+        <text class="bar-label">标准 {{item.rangeText}} · {{item.percent}}%</text>
+      </view>
+      <view wx:else><text class="bar-label">{{item.rangeText}}</text></view>
+    </view>
+    <view class="card overall-box">
+      <text class="overall-title">📊 综合评价</text>
+      <text class="overall-body">{{overall}}</text>
+    </view>
+    <view class="card tip-box" wx:if="{{recommendedInterval}}">
+      <text>💡 建议吃奶间隔：{{recommendedInterval}}</text>
+    </view>
+  </block>
+</view>

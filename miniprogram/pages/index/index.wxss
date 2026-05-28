@@ -1,0 +1,37 @@
+.page { padding-bottom: calc(160rpx + env(safe-area-inset-bottom)); }
+.page-locked { overflow: hidden; height: 100vh; }
+.hero-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.baby-name { font-size: 48rpx; font-weight: 700; color: #ff6b9d; display: block; }
+.baby-meta { font-size: 32rpx; color: #666; margin-top: 12rpx; display: block; }
+.pill { background: #fff0f5; color: #ff6b9d; font-size: 30rpx; font-weight: 600; padding: 12rpx 20rpx; border-radius: 24rpx; }
+.stats-row { display: flex; margin-top: 28rpx; gap: 16rpx; }
+.stat-box { flex: 1; background: #fafafa; border-radius: 20rpx; padding: 24rpx 12rpx; text-align: center; }
+.stat-box.highlight { background: linear-gradient(135deg, #ffe8f0, #ffd6e8); }
+.stat-num { display: block; font-size: 44rpx; font-weight: 700; color: #222; }
+.stat-lbl { font-size: 28rpx; color: #666; margin-top: 8rpx; display: block; }
+.chat { min-height: 280rpx; max-height: 420rpx; }
+.chat-scroll { height: 380rpx; }
+.bubble { margin: 20rpx 0; padding: 24rpx 28rpx; border-radius: 24rpx; max-width: 90%; line-height: 1.6; font-size: 36rpx; }
+.bubble.user { background: linear-gradient(135deg, #ffc4d6, #ffb8cc); color: #fff; margin-left: auto; }
+.bubble.assistant { background: #f7f7f7; color: #333; }
+.chips-wrap { padding: 0 24rpx 16rpx; }
+.chips-title { font-size: 32rpx; font-weight: 600; color: #666; }
+.chips-scroll { white-space: nowrap; margin-top: 16rpx; }
+.chip { display: inline-block; background: #fff; padding: 20rpx 32rpx; border-radius: 40rpx; margin-right: 16rpx; font-size: 34rpx; font-weight: 500; box-shadow: 0 4rpx 16rpx rgba(255, 107, 157, 0.12); }
+.confirm-mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 1000; background: rgba(0,0,0,0.45); display: flex; flex-direction: column; justify-content: flex-end; }
+.confirm-sheet { background: #fff; border-radius: 32rpx 32rpx 0 0; padding: 40rpx 32rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.confirm-title { font-weight: 700; font-size: 42rpx; display: block; }
+.confirm-hint { font-size: 32rpx; color: #666; display: block; margin: 16rpx 0 24rpx; }
+.confirm-input { width: 100%; background: #f8f8f8; border-radius: 16rpx; padding: 28rpx; font-size: 40rpx; box-sizing: border-box; min-height: 160rpx; }
+.confirm-actions { display: flex; gap: 24rpx; margin-top: 32rpx; }
+.confirm-actions button { flex: 1; margin: 0; }
+.btn-cancel { background: #f0f0f0 !important; color: #444 !important; }
+.bottom-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; background: #fff; padding: 16rpx 20rpx calc(12rpx + env(safe-area-inset-bottom)); box-shadow: 0 -4rpx 24rpx rgba(0,0,0,0.08); border-top: 1rpx solid #f0f0f0; }
+.dock-row { display: flex; align-items: center; gap: 16rpx; }
+.mic-compact { width: 112rpx; height: 112rpx; border-radius: 50%; background: linear-gradient(145deg, #ff9eb5, #ff6b9d); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mic-compact.mic-active { transform: scale(1.06); box-shadow: 0 0 0 8rpx rgba(255,107,157,0.25); }
+.mic-compact.mic-disabled { opacity: 0.45; pointer-events: none; }
+.mic-emoji { font-size: 52rpx; }
+.dock-input { flex: 1; background: #f5f5f5; border-radius: 48rpx; padding: 24rpx 28rpx; font-size: 36rpx; min-height: 88rpx; }
+.dock-send { flex-shrink: 0; min-width: 140rpx !important; min-height: 88rpx !important; line-height: 88rpx !important; padding: 0 28rpx !important; font-size: 34rpx !important; }
+.dock-tip { display: block; text-align: center; font-size: 28rpx; color: #888; margin-top: 12rpx; }

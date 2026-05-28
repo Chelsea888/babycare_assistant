@@ -1,0 +1,48 @@
+page {
+  background: linear-gradient(180deg, #fff5f8 0%, #ffeef3 100%);
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #333;
+  font-size: 36rpx;
+  line-height: 1.55;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 36rpx;
+  margin: 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(255, 107, 157, 0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ffc4d6, #ff6b9d);
+  color: #fff;
+  border: none;
+  border-radius: 48rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  min-height: 88rpx;
+  line-height: 88rpx;
+  padding: 0 40rpx;
+}
+
+.btn-large {
+  font-size: 36rpx !important;
+  font-weight: 600 !important;
+  min-height: 96rpx !important;
+  line-height: 96rpx !important;
+  padding: 0 48rpx !important;
+  border-radius: 48rpx !important;
+}
+
+.status-ok { color: #389e0d; font-weight: 600; }
+.status-warn { color: #d46b08; font-weight: 600; }
+
+.section-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 12rpx;
+}
